@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.js.fruit_trade_system.mapper.CartMapper">
+
+    <!-- 批量删除购物车 -->
+    <delete id="deleteBatch">
+        DELETE FROM tb_cart
+        WHERE user_id = #{userId}
+        AND product_id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!-- 查询用户购物车列表（关联商品表获取最新库存和价格） -->
+    <select id="selectCartListByUserId" resultType="com.js.fruit_trade_system.vo.CartVO">
+        SELECT
+            c.id,
+            c.product_id,
+            c.fruit_name,
+            c.fruit_image,
+            c.seller_id,
+            c.seller_name AS shopName,
+            c.price,
+            c.quantity,
+            c.price * c.quantity as subtotal,  <!-- 该商品单价*数量 -->
+            c.selected,
+            f.stock,
+            c.created_at
+        FROM tb_cart c
+        LEFT JOIN tb_fruit f ON c.product_id = f.id
+        WHERE c.user_id = #{userId}
+        ORDER BY c.created_at DESC
+    </select>
+
+    <!-- 根据ID列表查询购物车 -->
+    <select id="selectByIds" resultType="com.js.fruit_trade_system.pojo.Cart">
+        SELECT * FROM tb_cart
+        WHERE user_id = #{userId}
+        AND id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <!-- 根据用户ID和商品ID列表查询购物车商品 -->
+    <select id="selectByProductIds" resultType="com.js.fruit_trade_system.pojo.Cart">
+        SELECT * FROM tb_cart
+        WHERE user_id = #{userId}
+        AND product_id IN
+        <foreach collection="productIds" item="productId" open="(" separator="," close=")">
+            #{productId}
+        </foreach>
+    </select>
+
+</mapper>

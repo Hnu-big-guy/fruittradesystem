@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.js.fruit_trade_system.mapper.OrderMapper">
+
+    <!-- 订单VO结果映射 -->
+    <resultMap id="OrderVOMap" type="com.js.fruit_trade_system.vo.OrderVO">
+        <id property="id" column="id"/>
+        <!-- 配置嵌套查询 -->
+        <collection property="items"
+                    select="com.js.fruit_trade_system.mapper.OrderItemMapper.selectVOListByOrderId"
+                    column="id"/>
+    </resultMap>
+
+    <!-- 查询订单列表(买家查看） -->
+    <select id="selectOrderListByCustomerId" resultMap="OrderVOMap">
+        SELECT
+        o.*,
+        u.username AS customer_name
+        FROM tb_order o
+        LEFT JOIN tb_user u ON o.customer_id = u.id
+        WHERE o.customer_id = #{customerId}
+        <if test="orderStatus != null">
+            AND o.order_status = #{orderStatus}
+        </if>
+        ORDER BY o.created_at DESC
+    </select>
+
+    <!-- 查询订单列表（卖家查看） -->
+    <select id="selectOrderListBySellerId" resultMap="OrderVOMap">
+        SELECT
+        o.*,
+        u.username AS seller_name
+        FROM tb_order o
+        LEFT JOIN tb_user u ON o.seller_id = u.id
+        WHERE o.seller_id = #{sellerId}
+        <if test="orderStatus != null">
+            AND o.order_status = #{orderStatus}
+        </if>
+        ORDER BY o.created_at DESC
+    </select>
+
+
+    <select id="selectExpiredOrders" resultType="com.js.fruit_trade_system.pojo.Order">
+        SELECT * FROM `tb_order`
+        WHERE order_status = 1
+          AND expire_time IS NOT NULL
+          AND expire_time &lt; #{now}
+    </select>
+</mapper>

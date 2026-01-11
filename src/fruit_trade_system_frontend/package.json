@@ -1,0 +1,55 @@
+{
+  "name": "fruit_trade_system_frontend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --mode development",
+    "dev:user": "vite --mode development --port 3000",
+    "dev:admin": "vite --mode development.admin --port 3001",
+    "dev:all": "concurrently \"npm run dev:user\" \"npm run dev:admin\"",
+    "build": "run-p type-check \"build-only {@}\" --",
+    "build:user": "vite build --mode production",
+    "build:admin": "vite build --mode production.admin",
+    "build:all": "npm run build:user && npm run build:admin",
+    "preview": "vite preview",
+    "preview:user": "vite preview --port 4173",
+    "preview:admin": "vite preview --port 4174",
+    "build-only": "vite build",
+    "type-check": "vue-tsc --build",
+    "format": "prettier --write src/"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.1.0",
+    "axios": "^1.13.1",
+    "echarts": "^6.0.0",
+    "element-china-area-data": "^6.1.0",
+    "element-plus": "^2.11.7",
+    "font-awesome": "^4.7.0",
+    "idb": "^8.0.3",
+    "mitt": "^3.0.1",
+    "pinia": "^3.0.3",
+    "qrcode": "^1.5.4",
+    "vue": "^3.5.22",
+    "vue-echarts": "^8.0.1",
+    "vue-router": "^4.6.3"
+  },
+  "devDependencies": {
+    "@tsconfig/node22": "^22.0.2",
+    "@types/node": "^22.19.2",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "@vue/tsconfig": "^0.8.1",
+    "concurrently": "^8.0.0",
+    "npm-run-all2": "^8.0.4",
+    "prettier": "3.6.2",
+    "sass-embedded": "^1.96.0",
+    "typescript": "~5.9.0",
+    "vite": "^7.1.11",
+    "vite-plugin-html": "^3.2.2",
+    "vite-plugin-vue-devtools": "^8.0.3",
+    "vue-tsc": "^3.1.1"
+  }
+}

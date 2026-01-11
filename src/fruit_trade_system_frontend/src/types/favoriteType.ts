@@ -1,0 +1,33 @@
+export interface FavoriteItem {
+  id: number
+  productNo: string
+  name: string
+  subtitle?: string
+  type: string
+  quality?: string
+  sellerId: number
+  mainImage: string
+  subImages?: string
+  detail: string
+  price: number
+  originalPrice?: number
+  stock: number
+  unit: string
+  weight: number
+  specification?: string
+  shelfLife?: number
+  productionDate?: string
+  originPlace?: string
+  nutritionInfo?: string
+  storageMethod?: string
+  shippingInfo?: string
+  afterSaleService?: string
+  rating?: number
+  reviewCount?: number
+  saleCount?: number
+  viewCount?: number
+  collectCount?: number
+  createdAt?: string
+  updatedAt?: string
+  deletedAt?: string
+}

@@ -1,0 +1,62 @@
+### 1. 用户登录 
+POST http://localhost:8081/auth/login 
+Content-Type: application/json 
+
+{ 
+  "account": "wzy2", 
+  "password": "wzy12345" 
+}
+
+> {%
+    // 提取token并保存为环境变量
+    client.global.set("auth_token", response.body.data.token);
+    client.log("登录成功，Token: " + response.body.data.token);
+%}
+
+### 2. 健康检查
+GET http://localhost:8081/ai/health
+
+### 3. 环境配置检查
+GET http://localhost:8081/ai/test/env
+
+### 4. AI服务连接测试
+GET http://localhost:8081/ai/test/connection
+
+### 5. 第一次AI对话（需要认证）
+POST http://localhost:8081/ai/chat
+Content-Type: application/json
+token: {{auth_token}}
+
+{
+  "message": "现在什么水果最便宜好吃？"
+}
+
+> {%
+    // 保存sessionId用于后续测试
+    if (response.body.data && response.body.data.sessionId) {
+        client.global.set("session_id", response.body.data.sessionId);
+        client.log("Session ID: " + response.body.data.sessionId);
+    }
+%}
+
+### 6. 第二次AI对话（使用sessionId继续）
+POST http://localhost:8081/ai/chat
+Content-Type: application/json
+token: {{auth_token}}
+
+{
+  "message": "这些水果有什么营养价值？",
+  "sessionId": "{{session_id}}"
+}
+
+### 7. 获取用户对话列表
+GET http://localhost:8081/ai/conversations
+token: {{auth_token}}
+
+### 8. 获取特定对话的消息
+GET http://localhost:8081/ai/conversations/{{session_id}}/messages
+token: {{auth_token}}
+
+### 9. 查看服务统计
+GET http://localhost:8081/ai/stats
+token: {{auth_token}}

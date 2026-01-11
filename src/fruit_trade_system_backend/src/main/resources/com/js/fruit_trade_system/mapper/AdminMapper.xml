@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.js.fruit_trade_system.mapper.AdminMapper">
+
+<!--  <resultMap id="AdminResultMap" type="com.js.fruit_trade_system.pojo.Admin">-->
+<!--    <id property="id" column="id"/>-->
+<!--    <result property="username" column="username"/>-->
+<!--    <result property="password" column="password"/>-->
+<!--    <result property="email" column="email"/>-->
+<!--    <result property="phone" column="phone"/>-->
+<!--    <result property="realName" column="real_name"/>-->
+<!--    <result property="role" column="role"/>-->
+<!--    <result property="status" column="status"/>-->
+<!--    <result property="lastLoginTime" column="last_login_time"/>-->
+<!--    <result property="createdAt" column="created_at"/>-->
+<!--    <result property="updatedAt" column="updated_at"/>-->
+<!--  </resultMap>-->
+
+<!--  <resultMap id="UserResultMap" type="com.js.fruit_trade_system.pojo.User">-->
+<!--    <id property="id" column="id"/>-->
+<!--    <result property="name" column="name"/>-->
+<!--    <result property="email" column="email"/>-->
+<!--    <result property="password" column="password"/>-->
+<!--    <result property="phone" column="phone"/>-->
+<!--    <result property="avatar" column="avatar"/>-->
+<!--    <result property="payCode" column="pay_code"/>-->
+<!--    <result property="status" column="status"/>-->
+<!--    <result property="createdAt" column="created_at"/>-->
+<!--    <result property="updatedAt" column="updated_at"/>-->
+<!--  </resultMap>-->
+
+<!--  &lt;!&ndash; 管理员操作 &ndash;&gt;-->
+<!--  <select id="findByUsername" resultMap="AdminResultMap">-->
+<!--    SELECT * FROM tb_admin WHERE username = #{username}-->
+<!--  </select>-->
+
+<!--  <select id="findById" resultMap="AdminResultMap">-->
+<!--    SELECT * FROM tb_admin WHERE id = #{id}-->
+<!--  </select>-->
+
+<!--  <select id="findAll" resultMap="AdminResultMap">-->
+<!--    SELECT * FROM tb_admin ORDER BY created_at DESC-->
+<!--  </select>-->
+
+<!--  <insert id="insert" useGeneratedKeys="true" keyProperty="id">-->
+<!--    INSERT INTO tb_admin (username, password, email, phone, real_name, role, status, last_login_time, created_at, updated_at)-->
+<!--    VALUES (#{username}, #{password}, #{email}, #{phone}, #{realName}, #{role}, #{status}, #{lastLoginTime}, #{createdAt}, #{updatedAt})-->
+<!--  </insert>-->
+
+<!--  <update id="update">-->
+<!--    UPDATE tb_admin-->
+<!--    <set>-->
+<!--      <if test="username != null">username = #{username},</if>-->
+<!--      <if test="password != null">password = #{password},</if>-->
+<!--      <if test="email != null">email = #{email},</if>-->
+<!--      <if test="phone != null">phone = #{phone},</if>-->
+<!--      <if test="realName != null">real_name = #{realName},</if>-->
+<!--      <if test="role != null">role = #{role},</if>-->
+<!--      <if test="status != null">status = #{status},</if>-->
+<!--      <if test="lastLoginTime != null">last_login_time = #{lastLoginTime},</if>-->
+<!--      <if test="updatedAt != null">updated_at = #{updatedAt}</if>-->
+<!--    </set>-->
+<!--    WHERE id = #{id}-->
+<!--  </update>-->
+
+<!--  <delete id="deleteById">-->
+<!--    DELETE FROM tb_admin WHERE id = #{id}-->
+<!--  </delete>-->
+
+<!--  &lt;!&ndash; 用户管理操作 &ndash;&gt;-->
+<!--  <select id="findAllUsers" resultMap="UserResultMap">-->
+<!--    SELECT * FROM tb_user-->
+<!--    <where>-->
+<!--      <if test="status != null">-->
+<!--        AND status = #{status}-->
+<!--      </if>-->
+<!--    </where>-->
+<!--    ORDER BY created_at DESC-->
+<!--  </select>-->
+
+<!--  <delete id="deleteUserById">-->
+<!--    DELETE FROM tb_user WHERE id = #{id}-->
+<!--  </delete>-->
+
+<!--  <update id="updateUserStatus">-->
+<!--    UPDATE tb_user SET status = #{status}, updated_at = NOW() WHERE id = #{id}-->
+<!--  </update>-->
+
+<!--  <select id="countUsers" resultType="java.lang.Long">-->
+<!--    SELECT COUNT(*) FROM tb_user-->
+<!--    <where>-->
+<!--      <if test="status != null">-->
+<!--        AND status = #{status}-->
+<!--      </if>-->
+<!--    </where>-->
+<!--  </select>-->
+
+<!--  <select id="findUsersByPage" resultMap="UserResultMap">-->
+<!--    SELECT * FROM tb_user-->
+<!--    <where>-->
+<!--      <if test="status != null">-->
+<!--        AND status = #{status}-->
+<!--      </if>-->
+<!--      <if test="keyword != null and keyword != ''">-->
+<!--        AND (name LIKE CONCAT('%', #{keyword}, '%') OR email LIKE CONCAT('%', #{keyword}, '%'))-->
+<!--      </if>-->
+<!--    </where>-->
+<!--    ORDER BY created_at DESC-->
+<!--    LIMIT #{offset}, #{pageSize}-->
+<!--  </select>-->
+
+<!--  <select id="login" resultMap="AdminResultMap">-->
+<!--    SELECT * FROM tb_admin WHERE username = #{username} AND password = #{password} AND status = 1-->
+<!--  </select>-->
+
+</mapper>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.js.fruit_trade_system.mapper.CategoryMapper">
+
+    <!-- 添加分类 -->
+    <insert id="insert" parameterType="com.js.fruit_trade_system.pojo.Category">
+        INSERT INTO tb_category (
+            parent_id, 
+            name, 
+            code, 
+            level, 
+            sort_order,
+            icon,
+            image,
+            description,
+            is_show,
+            created_at, 
+            updated_at
+        ) VALUES (
+            #{parentId}, 
+            #{name}, 
+            #{code}, 
+            #{level}, 
+            #{sortOrder},
+            #{icon},
+            #{image},
+            #{description},
+            #{isShow},
+            NOW(), 
+            NOW()
+        )
+    </insert>
+
+    <!-- 更新分类 -->
+    <update id="update" parameterType="com.js.fruit_trade_system.pojo.Category">
+        UPDATE tb_category
+        SET 
+            parent_id = #{parentId},
+            name = #{name},
+            code = #{code},
+            level = #{level},
+            sort_order = #{sortOrder},
+            icon = #{icon},
+            image = #{image},
+            description = #{description},
+            is_show = #{isShow},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID删除分类 -->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM tb_category WHERE id = #{id}
+    </delete>
+
+    <!-- 根据ID查询分类 -->
+    <select id="findById" parameterType="java.lang.Long" resultType="com.js.fruit_trade_system.pojo.Category">
+        SELECT * FROM tb_category WHERE id = #{id}
+    </select>
+
+    <!-- 根据编码查询分类 -->
+    <select id="findByCode" parameterType="java.lang.String" resultType="com.js.fruit_trade_system.pojo.Category">
+        SELECT * FROM tb_category WHERE code = #{code}
+    </select>
+
+    <!-- 查询所有分类 -->
+    <select id="findAll" resultType="com.js.fruit_trade_system.pojo.Category">
+        SELECT * FROM tb_category ORDER BY sort_order ASC, id DESC
+    </select>
+
+    <!-- 根据父分类ID查询子分类 -->
+    <select id="findByParentId" parameterType="java.lang.Long" resultType="com.js.fruit_trade_system.pojo.Category">
+        SELECT * FROM tb_category WHERE parent_id = #{parentId} ORDER BY sort_order ASC
+    </select>
+
+    <!-- 根据级别查询分类 -->
+    <select id="findByLevel" parameterType="java.lang.Integer" resultType="com.js.fruit_trade_system.pojo.Category">
+        SELECT * FROM tb_category WHERE level = #{level} ORDER BY sort_order ASC
+    </select>
+
+    <!-- 查询显示的分类 -->
+    <select id="findByIsShow" parameterType="java.lang.Integer" resultType="com.js.fruit_trade_system.pojo.Category">
+        SELECT * FROM tb_category WHERE is_show = #{isShow} ORDER BY sort_order ASC
+    </select>
+
+    <!-- 更新分类显示状态 -->
+    <update id="updateIsShow">
+        UPDATE tb_category
+        SET 
+            is_show = #{isShow},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据条件分页查询分类 -->
+    <select id="findByCondition" resultType="com.js.fruit_trade_system.pojo.Category">
+        SELECT * FROM tb_category
+        <where>
+            <if test="category.parentId != null">
+                AND parent_id = #{category.parentId}
+            </if>
+            <if test="category.level != null">
+                AND level = #{category.level}
+            </if>
+            <if test="category.isShow != null">
+                AND is_show = #{category.isShow}
+            </if>
+            <if test="category.name != null and category.name != ''">
+                AND name LIKE CONCAT('%', #{category.name}, '%')
+            </if>
+            <if test="category.code != null and category.code != ''">
+                AND code LIKE CONCAT('%', #{category.code}, '%')
+            </if>
+        </where>
+        ORDER BY sort_order ASC, id DESC
+        LIMIT #{start}, #{size}
+    </select>
+
+    <!-- 根据条件查询分类总数 -->
+    <select id="countByCondition" parameterType="com.js.fruit_trade_system.pojo.Category" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_category
+        <where>
+            <if test="parentId != null">
+                AND parent_id = #{parentId}
+            </if>
+            <if test="level != null">
+                AND level = #{level}
+            </if>
+            <if test="isShow != null">
+                AND is_show = #{isShow}
+            </if>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="code != null and code != ''">
+                AND code LIKE CONCAT('%', #{code}, '%')
+            </if>
+        </where>
+    </select>
+</mapper>

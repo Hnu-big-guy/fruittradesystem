@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.js.fruit_trade_system.mapper.FruitMapper">
+
+    <!-- 添加水果商品 -->
+    <insert id="insert" parameterType="com.js.fruit_trade_system.pojo.Fruit" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO tb_fruit (
+            product_no, 
+            name, 
+            subtitle, 
+            type, 
+            quality,
+            seller_id, 
+            main_image,
+            sub_images,
+            detail,
+            price,
+            original_price,
+            stock,
+            stock_warning,
+            unit,
+            weight,
+            specification,
+            shelf_life,
+            production_date,
+            origin_place,
+            nutrition_info,
+            storage_method,
+            shipping_info,
+            after_sale_service,
+            rating,
+            review_count,
+            sale_count,
+            view_count,
+            collect_count,
+            is_new,
+            is_hot,
+            is_recommend,
+            sort_order,
+            seo_title,
+            seo_keywords,
+            seo_description,
+            created_at, 
+            updated_at
+        ) VALUES (
+            #{productNo}, 
+            #{name}, 
+            #{subtitle}, 
+            #{type}, 
+            #{quality},
+            #{sellerId}, 
+            #{mainImage},
+            #{subImages},
+            #{detail},
+            #{price},
+            #{originalPrice},
+            #{stock},
+            #{stockWarning},
+            #{unit},
+            #{weight},
+            #{specification},
+            #{shelfLife},
+            #{productionDate},
+            #{originPlace},
+            #{nutritionInfo},
+            #{storageMethod},
+            #{shippingInfo},
+            #{afterSaleService},
+            #{rating},
+            #{reviewCount},
+            #{saleCount},
+            #{viewCount},
+            #{collectCount},
+            #{isNew},
+            #{isHot},
+            #{isRecommend},
+            #{sortOrder},
+            #{seoTitle},
+            #{seoKeywords},
+            #{seoDescription},
+            NOW(), 
+            NOW()
+        )
+    </insert>
+
+    <!-- 更新水果商品 -->
+    <update id="update" parameterType="com.js.fruit_trade_system.pojo.Fruit">
+        UPDATE tb_fruit
+        SET 
+            product_no = #{productNo},
+            name = #{name},
+            subtitle = #{subtitle},
+            type = #{type},
+            quality = #{quality},
+            seller_id = #{sellerId},
+            main_image = #{mainImage},
+            sub_images = #{subImages},
+            detail = #{detail},
+            price = #{price},
+            original_price = #{originalPrice},
+            stock = #{stock},
+            stock_warning = #{stockWarning},
+            unit = #{unit},
+            weight = #{weight},
+            specification = #{specification},
+            shelf_life = #{shelfLife},
+            production_date = #{productionDate},
+            origin_place = #{originPlace},
+            nutrition_info = #{nutritionInfo},
+            storage_method = #{storageMethod},
+            shipping_info = #{shippingInfo},
+            after_sale_service = #{afterSaleService},
+            rating = #{rating},
+            review_count = #{reviewCount},
+            sale_count = #{saleCount},
+            view_count = #{viewCount},
+            collect_count = #{collectCount},
+            is_new = #{isNew},
+            is_hot = #{isHot},
+            is_recommend = #{isRecommend},
+            sort_order = #{sortOrder},
+            seo_title = #{seoTitle},
+            seo_keywords = #{seoKeywords},
+            seo_description = #{seoDescription},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 软删除水果商品 -->
+    <update id="deleteById">
+        UPDATE tb_fruit
+        SET deleted_at = NOW(), updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID查询水果商品 -->
+    <select id="findById" parameterType="java.lang.Long" resultType="com.js.fruit_trade_system.pojo.Fruit">
+        SELECT f.* FROM tb_fruit f 
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.id = #{id} AND f.deleted_at IS NULL 
+        AND u.status != 0 AND u.deleted_at IS NULL
+    </select>
+
+    <!-- 根据商品编号查询水果商品 -->
+    <select id="findByProductNo" parameterType="java.lang.String" resultType="com.js.fruit_trade_system.pojo.Fruit">
+        SELECT f.* FROM tb_fruit f 
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.product_no = #{productNo} AND f.deleted_at IS NULL 
+        AND u.status != 0 AND u.deleted_at IS NULL
+    </select>
+
+    <!-- 查询所有水果商品 -->
+    <select id="findAll" resultType="com.js.fruit_trade_system.pojo.Fruit">
+        SELECT f.* FROM tb_fruit f 
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.deleted_at IS NULL 
+        AND u.status != 0 AND u.deleted_at IS NULL
+        ORDER BY f.sort_order ASC, f.created_at DESC
+    </select>
+
+    <!-- 根据类型查询水果商品 -->
+    <select id="findByType" resultType="com.js.fruit_trade_system.pojo.Fruit">
+        SELECT f.* FROM tb_fruit f 
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.type = #{type} AND f.deleted_at IS NULL 
+        AND u.status != 0 AND u.deleted_at IS NULL
+        ORDER BY f.sort_order ASC, f.created_at DESC
+        LIMIT #{start}, #{size}
+    </select>
+
+    <!-- 根据商家ID查询水果商品 -->
+    <select id="findBySellerId" resultType="com.js.fruit_trade_system.pojo.Fruit">
+        SELECT f.* FROM tb_fruit f 
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.seller_id = #{sellerId} AND f.deleted_at IS NULL 
+        AND u.status != 0 AND u.deleted_at IS NULL
+        ORDER BY f.sort_order ASC, f.created_at DESC
+        LIMIT #{start}, #{size}
+    </select>
+
+    <!-- 根据条件查询水果商品 -->
+    <select id="findByCondition" resultType="com.js.fruit_trade_system.pojo.Fruit">
+        SELECT f.* FROM tb_fruit f
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        <where>
+            AND f.deleted_at IS NULL
+            AND u.status != 0 AND u.deleted_at IS NULL
+            <if test="fruit.type != null and fruit.type != ''">
+                AND f.type = #{fruit.type}
+            </if>
+            <if test="fruit.sellerId != null">
+                AND f.seller_id = #{fruit.sellerId}
+            </if>
+            <if test="fruit.name != null and fruit.name != ''">
+                AND f.name LIKE CONCAT('%', #{fruit.name}, '%')
+            </if>
+            <if test="fruit.productNo != null and fruit.productNo != ''">
+                AND f.product_no LIKE CONCAT('%', #{fruit.productNo}, '%')
+            </if>
+        </where>
+        ORDER BY f.sort_order ASC, f.created_at DESC
+    </select>
+
+    <!-- 根据名称搜索水果商品 -->
+    <select id="searchByName" resultType="com.js.fruit_trade_system.pojo.Fruit">
+        SELECT f.* FROM tb_fruit f 
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.name LIKE CONCAT('%', #{name}, '%') AND f.deleted_at IS NULL 
+        AND u.status != 0 AND u.deleted_at IS NULL
+        ORDER BY f.sort_order ASC, f.created_at DESC
+    </select>
+
+    <!-- 更新库存数量 -->
+    <update id="updateStock">
+        UPDATE tb_fruit
+        SET stock = #{stock}, updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 减少库存数量 -->
+    <update id="decreaseStock">
+        UPDATE tb_fruit
+        SET stock = stock - #{quantity}, updated_at = NOW()
+        WHERE id = #{id} AND stock >= #{quantity}
+    </update>
+
+    <!-- 更新评分 -->
+    <update id="updateRating">
+        UPDATE tb_fruit
+        SET rating = #{rating}, updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 增加评论数量 -->
+    <update id="increaseReviewCount">
+        UPDATE tb_fruit
+        SET review_count = review_count + 1, updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 增加销售数量 -->
+    <update id="increaseSaleCount">
+        UPDATE tb_fruit
+        SET sale_count = sale_count + #{quantity}, updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 增加浏览数量 -->
+    <update id="increaseViewCount">
+        UPDATE tb_fruit
+        SET view_count = view_count + 1, updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 增加收藏数量 -->
+    <update id="increaseCollectCount">
+        UPDATE tb_fruit
+        SET collect_count = collect_count + 1, updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 减少收藏数量 -->
+    <update id="decreaseCollectCount">
+        UPDATE tb_fruit
+        SET collect_count = collect_count - 1, updated_at = NOW()
+        WHERE id = #{id} AND collect_count > 0
+    </update>
+
+    <!-- 根据条件查询水果商品总数 -->
+    <select id="countByCondition" parameterType="com.js.fruit_trade_system.pojo.Fruit" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_fruit f
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        <where>
+            AND f.deleted_at IS NULL
+            AND u.status != 0 AND u.deleted_at IS NULL
+            <if test="type != null and type != ''">
+                AND f.type = #{type}
+            </if>
+            <if test="sellerId != null">
+                AND f.seller_id = #{sellerId}
+            </if>
+            <if test="name != null and name != ''">
+                AND f.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="productNo != null and productNo != ''">
+                AND f.product_no LIKE CONCAT('%', #{productNo}, '%')
+            </if>
+        </where>
+    </select>
+
+    <!-- 获取商品总数 -->
+    <select id="countAll" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_fruit f
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.deleted_at IS NULL 
+        AND u.status != 0 AND u.deleted_at IS NULL
+    </select>
+
+    <!-- 根据商家ID获取商品总数 -->
+    <select id="countBySellerId" parameterType="java.lang.Long" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_fruit f
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.seller_id = #{sellerId} AND f.deleted_at IS NULL 
+        AND u.status != 0 AND u.deleted_at IS NULL
+    </select>
+
+    <!-- 根据名称搜索获取商品总数 -->
+    <select id="countByName" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_fruit f
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.name LIKE CONCAT('%', #{name}, '%') AND f.deleted_at IS NULL 
+        AND u.status != 0 AND u.deleted_at IS NULL
+    </select>
+
+    <!-- 销量排行榜 -->
+    <!--
+        功能: 查询销量最高的水果商品
+        排序规则:
+          - 主排序: sale_count DESC (销量从高到低)
+        过滤条件:
+          - deleted_at IS NULL (排除已删除)
+          - 卖家状态正常 (status != 0)
+          - 卖家未删除 (deleted_at IS NULL)
+    -->
+    <select id="findTopBySaleCount" resultType="com.js.fruit_trade_system.pojo.Fruit">
+        SELECT f.*
+        FROM tb_fruit f
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.deleted_at IS NULL AND f.stock > 0
+        AND u.status != 0 AND u.deleted_at IS NULL
+        ORDER BY f.sale_count DESC
+        LIMIT #{limit}
+    </select>
+
+    <!-- 评分排行榜 -->
+    <!--
+        功能: 查询评分最高的水果商品
+        排序规则:
+          - 主排序: rating DESC (评分从高到低)
+        过滤条件:
+          - deleted_at IS NULL (排除已删除)
+          - 卖家状态正常 (status != 0)
+          - 卖家未删除 (deleted_at IS NULL)
+          - review_count > 0 (必须有评论才参与评分排行)
+    -->
+    <select id="findTopByRating" resultType="com.js.fruit_trade_system.pojo.Fruit">
+        SELECT f.*
+        FROM tb_fruit f
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.deleted_at IS NULL AND f.stock > 0
+        AND u.status != 0 AND u.deleted_at IS NULL
+        ORDER BY f.rating DESC
+        LIMIT #{limit}
+    </select>
+
+    <!-- 最新上架排行榜 -->
+    <!--
+        功能: 查询最新上架的水果商品
+        排序规则:
+          - 主排序: created_at DESC (创建时间从新到老)
+        过滤条件:
+          - deleted_at IS NULL (排除已删除)
+          - 卖家状态正常 (status != 0)
+          - 卖家未删除 (deleted_at IS NULL)
+    -->
+    <select id="findLatest" resultType="com.js.fruit_trade_system.pojo.Fruit">
+        SELECT f.*
+        FROM tb_fruit f
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.deleted_at IS NULL AND f.stock > 0
+        AND u.status != 0 AND u.deleted_at IS NULL
+        ORDER BY f.created_at DESC
+        LIMIT #{limit}
+    </select>
+
+    <!-- 获取商品评分 -->
+    <select id="getFruitRating" resultType="java.math.BigDecimal">
+        SELECT f.rating
+        FROM tb_fruit f
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.id = #{id} AND f.deleted_at IS NULL 
+        AND u.status != 0 AND u.deleted_at IS NULL
+    </select>
+
+    <!-- 为商品打分 -->
+    <update id="evaluateFruit">
+        UPDATE tb_fruit
+        SET rating = #{rating}, updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 获取当前商品销量 -->
+    <select id="getSaleCount" resultType="java.lang.Integer">
+        SELECT sale_count FROM tb_fruit WHERE id = #{id}
+    </select>
+
+    <!-- 根据商家ID查询库存小于50的商品 -->
+    <select id="findLowStockFruitsBySellerId" resultType="Fruit">
+        SELECT f.*
+        FROM tb_fruit f
+        LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.seller_id = #{sellerId}
+        AND f.deleted_at IS NULL
+        AND u.status != 0 AND u.deleted_at IS NULL
+        AND f.stock &lt; 50
+        ORDER BY f.stock ASC, f.created_at DESC
+        LIMIT #{start}, #{size}
+    </select>
+
+    <!-- 猜你喜欢 -->
+    <select id="findRandomFruits" resultType="com.js.fruit_trade_system.pojo.Fruit">
+        SELECT f.*
+        FROM tb_fruit f
+                 LEFT JOIN tb_user u ON f.seller_id = u.id
+        WHERE f.deleted_at IS NULL
+          AND f.stock > 0
+          AND u.status != 0
+          AND u.deleted_at IS NULL
+        ORDER BY RAND()
+        LIMIT #{limit}
+    </select>
+</mapper>

@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.js.fruit_trade_system.mapper.ChartMapper">
+
+    <!-- 获取所有水果种类 -->
+    <select id="getAllFruitTypes" resultType="java.lang.String">
+        SELECT DISTINCT type
+        FROM tb_fruit
+        WHERE type IS NOT NULL
+          AND type != ''
+          AND status = 1
+        ORDER BY type
+    </select>
+
+    <!-- 销量统计表 -->
+    <select id="getSalesTableData" resultType="com.js.fruit_trade_system.vo.ChartDataVO$SalesTableData">
+        SELECT
+        f.type AS fruitType,
+        COALESCE(SUM(oi.quantity), 0) AS totalSales,
+        COALESCE(SUM(oi.subtotal), 0) AS totalAmount,
+        COALESCE(AVG(oi.price), 0) AS avgPrice,
+        COUNT(DISTINCT o.id) AS orderCount
+        FROM tb_fruit f
+        INNER JOIN tb_order_items oi ON f.id = oi.product_id
+        INNER JOIN tb_order o ON oi.order_id = o.id
+        WHERE f.type IS NOT NULL
+        AND f.type != ''
+        AND f.status = 1
+        AND o.pay_status = 1
+        AND o.order_status NOT IN (1, 6)
+        <if test="startDate != null and startDate != ''">
+            AND DATE(o.created_at) &gt;= #{startDate}
+        </if>
+        <if test="endDate != null and endDate != ''">
+            AND DATE(o.created_at) &lt;= #{endDate}
+        </if>
+        <if test="fruitType != null and fruitType != ''">
+            AND f.type = #{fruitType}
+        </if>
+        GROUP BY f.type
+        ORDER BY totalAmount DESC
+    </select>
+
+    <!-- 销量柱状图 TOP10 -->
+    <select id="getSalesBarData" resultType="com.js.fruit_trade_system.vo.ChartDataVO$SalesBarData">
+        SELECT
+        f.type AS fruitType,
+        COALESCE(SUM(oi.quantity), 0) AS totalSales,
+        COALESCE(SUM(oi.subtotal), 0) AS totalAmount
+        FROM tb_fruit f
+        INNER JOIN tb_order_items oi ON f.id = oi.product_id
+        INNER JOIN tb_order o ON oi.order_id = o.id
+        WHERE f.type IS NOT NULL
+        AND f.type != ''
+        AND f.status = 1
+        AND o.pay_status = 1
+        AND o.order_status NOT IN (1, 6)
+        <if test="startDate != null and startDate != ''">
+            AND DATE(o.created_at) &gt;= #{startDate}
+        </if>
+        <if test="endDate != null and endDate != ''">
+            AND DATE(o.created_at) &lt;= #{endDate}
+        </if>
+        GROUP BY f.type
+        ORDER BY totalSales DESC
+        LIMIT 10
+    </select>
+
+    <!-- 销售额饼状图 TOP8 -->
+    <select id="getSalesPieData" resultType="com.js.fruit_trade_system.vo.ChartDataVO$SalesPieData">
+        SELECT
+        f.type AS fruitType,
+        COALESCE(SUM(oi.subtotal), 0) AS amount,
+        ROUND(
+        COALESCE(SUM(oi.subtotal), 0) * 100.0 /
+        NULLIF(
+        (SELECT SUM(oi2.subtotal)
+        FROM tb_order_items oi2
+        INNER JOIN tb_order o2 ON oi2.order_id = o2.id
+        WHERE o2.pay_status = 1
+        AND o2.order_status NOT IN (1, 6)
+        <if test="startDate != null and startDate != ''">
+            AND DATE(o2.created_at) &gt;= #{startDate}
+        </if>
+        <if test="endDate != null and endDate != ''">
+            AND DATE(o2.created_at) &lt;= #{endDate}
+        </if>
+        ), 0),
+        2
+        ) AS percentage
+        FROM tb_fruit f
+        INNER JOIN tb_order_items oi ON f.id = oi.product_id
+        INNER JOIN tb_order o ON oi.order_id = o.id
+        WHERE f.type IS NOT NULL
+        AND f.type != ''
+        AND f.status = 1
+        AND o.pay_status = 1
+        AND o.order_status NOT IN (1, 6)
+        <if test="startDate != null and startDate != ''">
+            AND DATE(o.created_at) &gt;= #{startDate}
+        </if>
+        <if test="endDate != null and endDate != ''">
+            AND DATE(o.created_at) &lt;= #{endDate}
+        </if>
+        GROUP BY f.type
+        HAVING amount > 0
+        ORDER BY amount DESC
+        LIMIT 8
+    </select>
+
+    <!-- 销售趋势（按日期）- 修复 GROUP BY 问题 -->
+    <select id="getSalesTrendData" resultType="com.js.fruit_trade_system.vo.ChartDataVO$SalesTrendData">
+        SELECT
+        DATE_FORMAT(order_date, '%Y-%m-%d') AS date,
+        totalAmount,
+        orderCount,
+        totalSales
+        FROM (
+        SELECT
+        DATE(o.created_at) AS order_date,
+        COALESCE(SUM(oi.subtotal), 0) AS totalAmount,
+        COUNT(DISTINCT o.id) AS orderCount,
+        COALESCE(SUM(oi.quantity), 0) AS totalSales
+        FROM tb_order o
+        INNER JOIN tb_order_items oi ON o.id = oi.order_id
+        <if test="fruitType != null and fruitType != ''">
+            INNER JOIN tb_fruit f ON oi.product_id = f.id AND f.type = #{fruitType}
+        </if>
+        WHERE o.pay_status = 1
+        AND o.order_status NOT IN (1, 6)
+        <if test="startDate != null and startDate != ''">
+            AND DATE(o.created_at) &gt;= #{startDate}
+        </if>
+        <if test="endDate != null and endDate != ''">
+            AND DATE(o.created_at) &lt;= #{endDate}
+        </if>
+        GROUP BY DATE(o.created_at)
+        ) AS daily_stats
+        ORDER BY order_date ASC
+    </select>
+
+    <!-- 平均价格柱状图数据 -->
+    <select id="getAvgPriceBarData" resultType="com.js.fruit_trade_system.vo.ChartDataVO$AvgPriceBarData">
+        SELECT
+        f.type AS fruitType,
+        AVG(f.price) AS avgPrice,
+        f.quality AS quality
+        FROM tb_fruit f
+        WHERE f.type IS NOT NULL
+        AND f.type != ''
+        AND f.status = 1
+        GROUP BY f.type, f.quality
+    </select>
+
+    <!-- 汇总数据 -->
+    <select id="getSummaryData" resultType="com.js.fruit_trade_system.vo.ChartDataVO$SummaryData">
+        SELECT
+        COALESCE(SUM(oi.subtotal), 0) AS totalAmount,
+        COUNT(DISTINCT o.id) AS totalOrders,
+        COALESCE(SUM(oi.quantity), 0) AS totalSales,
+        COUNT(DISTINCT f.type) AS fruitTypeCount
+        FROM tb_order o
+        INNER JOIN tb_order_items oi ON o.id = oi.order_id
+        INNER JOIN tb_fruit f ON oi.product_id = f.id
+        WHERE o.pay_status = 1
+        AND o.order_status NOT IN (1, 6)
+        AND f.status = 1
+        <if test="startDate != null and startDate != ''">
+            AND DATE(o.created_at) &gt;= #{startDate}
+        </if>
+        <if test="endDate != null and endDate != ''">
+            AND DATE(o.created_at) &lt;= #{endDate}
+        </if>
+    </select>
+
+    <!-- 销量占比饼状图 -->
+    <select id="getSaleCountPieData" resultType="com.js.fruit_trade_system.vo.ChartDataVO$PieData">
+        SELECT
+        f.type AS fruitType,
+        COALESCE(SUM(f.sale_count), 0) AS count,
+        ROUND(
+        COALESCE(SUM(f.sale_count), 0) * 100.0 /
+        NULLIF(
+        (SELECT SUM(sale_count) FROM tb_fruit WHERE status = 1), 0),
+        2
+        ) AS percentage
+        FROM tb_fruit f
+        WHERE f.type IS NOT NULL
+        AND f.type != ''
+        AND f.status = 1
+        GROUP BY f.type
+        HAVING count > 0
+        ORDER BY count DESC
+    </select>
+
+    <!-- 浏览量占比饼状图 -->
+    <select id="getViewCountPieData" resultType="com.js.fruit_trade_system.vo.ChartDataVO$PieData">
+        SELECT
+        f.type AS fruitType,
+        COALESCE(SUM(f.view_count), 0) AS count,
+        ROUND(
+        COALESCE(SUM(f.view_count), 0) * 100.0 /
+        NULLIF(
+        (SELECT SUM(view_count) FROM tb_fruit WHERE status = 1), 0),
+        2
+        ) AS percentage
+        FROM tb_fruit f
+        WHERE f.type IS NOT NULL
+        AND f.type != ''
+        AND f.status = 1
+        GROUP BY f.type
+        HAVING count > 0
+        ORDER BY count DESC
+    </select>
+
+    <!-- 收藏量占比饼状图 -->
+    <select id="getCollectCountPieData" resultType="com.js.fruit_trade_system.vo.ChartDataVO$PieData">
+        SELECT
+        f.type AS fruitType,
+        COALESCE(SUM(f.collect_count), 0) AS count,
+        ROUND(
+        COALESCE(SUM(f.collect_count), 0) * 100.0 /
+        NULLIF(
+        (SELECT SUM(collect_count) FROM tb_fruit WHERE status = 1), 0),
+        2
+        ) AS percentage
+        FROM tb_fruit f
+        WHERE f.type IS NOT NULL
+        AND f.type != ''
+        AND f.status = 1
+        GROUP BY f.type
+        HAVING count > 0
+        ORDER BY count DESC
+    </select>
+</mapper>

@@ -1,0 +1,294 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 头像和昵称样式 */
+.my {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  /* background: #f8f9fa; */
+  background: var(--bg-third);
+  transition: all 0.3s ease;
+}
+
+.my:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.my img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #27ba9b;
+  transition: all 0.3s ease;
+}
+
+
+
+.my img:hover {
+  border-color: #1e9e85;
+  transform: scale(1.05);
+}
+
+.my p {
+  font-size: 16px;
+  font-weight: 600;
+  color:var(--text-primary);
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+
+body {
+  background-color: var(--bg-card);
+  color: #333;
+  line-height: 1.6;
+}
+
+/* 头部导航 */
+.header {
+  /* background-color: #fff; */
+  background-color: var(--bg-card);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.my-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.my-nav>div:first-child {
+  font-size: 24px;
+  font-weight: 700;
+  color: #27ba9b;
+}
+
+.navitems ul {
+  display: flex;
+  list-style: none;
+}
+
+.navitems li {
+  margin-left: 25px;
+  font-size: 16px;
+  color: #666;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.navitems li span{
+  align-items: center;
+}
+.navitems li a {
+  /* margin-left: 25px; */
+  font-size: 16px;
+  color: #666;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.navitems li:hover a {
+  color: #27ba9b;
+}
+
+.inventory,
+.order {
+  position: relative;
+}
+
+.cw-icon {
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  background: var(--bg-primary);
+  border: 1px solid var(--bd-card);
+  padding: 2px 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  overflow: hidden;
+}
+.cw-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background-color: #34db69;
+  transform: translate(-50%, -50%);
+  transition: all 0.6s ease;
+  z-index: -1;
+}
+.cw-icon:hover::before {
+  width: 120px;
+  height: 120px;
+}
+
+.cw-icon a {
+  color:var(--text-primary);
+  text-decoration: none;
+  margin-left: 8px;
+}
+.iconfont{
+  font-size: 23px;
+}
+.ci-count {
+  position: absolute;
+  top: -8px;
+  right: 75px;
+  background: #ff2c2c;
+  /* color: white; */
+  color:var(--border-color);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 主体内容 - 还原为不固定高度 */
+.container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.content {
+  display: flex;
+  gap: 30px;
+}
+
+/* 左侧菜单 */
+.left {
+  flex: 0 0 250px;
+  background: var(--bg-card);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 20px 0;
+}
+
+#menu dt {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: 15px 25px;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 10px;
+}
+
+#menu dd {
+  padding: 12px 25px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+#menu dd:hover {
+  background: var(--dd-hover);
+}
+
+#menu dd a {
+  color: #666;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+}
+
+#menu dd:hover a {
+  color: #27ba9b;
+}
+
+/* 右侧内容区域 */
+.right {
+  flex: 1;
+  background: var(--bg-card);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 25px;
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+  .content {
+    flex-direction: column;
+  }
+
+  .left {
+    flex: 1;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .my-nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .navitems ul {
+    justify-content: center;
+  }
+
+  .nav-search {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-search input {
+    width: 60%;
+  }
+}
+
+/* 添加一些动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.main-content {
+  animation: fadeIn 0.5s ease;
+}
+
+/* 默认地址样式 */
+.default-address {
+  border: 1px solid #27ba9b;
+  background: #f0f9f7;
+}
+
+.default-tag {
+  position: absolute;
+  top: 20px;
+  right: 60px;
+  background: #27ba9b;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+}

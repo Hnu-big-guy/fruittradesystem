@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.js.fruit_trade_system.mapper.CommentMapper">
+
+    <!-- 检查指定商品评论状态 -->
+    <select id="checkCommented">
+        SELECT COUNT(*)
+        FROM tb_comments
+        WHERE order_no = #{orderNo} AND fruit_id = #{fruitId} AND deleted_at IS NULL
+    </select>
+
+    <!-- 获取订单内已评论商品数量 -->
+    <select id="getCommentedCount">
+        SELECT COUNT(*)
+        FROM tb_comments
+        WHERE order_no = #{orderNo} AND deleted_at IS NULL
+    </select>
+
+    <!-- 插入商品评论 -->
+    <insert id="insertComment">
+        INSERT INTO tb_comments (
+            order_no,
+            customer_id,
+            seller_id,
+            fruit_id,
+            comment,
+            created_at,
+            updated_at
+        ) VALUES (
+            #{orderNo},
+            #{customerId},
+            #{sellerId},
+            #{fruitId},
+            #{comment},
+            NOW(),
+            NOW()
+        )
+    </insert>
+
+    <!-- 获取某商品所有评论 -->
+    <select id="getComments" resultType="com.js.fruit_trade_system.vo.CommentVO">
+        SELECT 
+            id,
+            order_no as orderNo,
+            customer_id as customerId,
+            seller_id as sellerId,
+            fruit_id as fruitId,
+            comment,
+            created_at as createdAt,
+            updated_at as updatedAt
+        FROM tb_comments
+        WHERE fruit_id = #{fruitId} AND deleted_at IS NULL
+        ORDER BY created_at DESC
+    </select>
+
+    <!-- 获取我的所有评论 -->
+    <select id="getMineComments" resultType="com.js.fruit_trade_system.vo.CommentVO">
+        SELECT 
+            id,
+            order_no as orderNo,
+            customer_id as customerId,
+            seller_id as sellerId,
+            fruit_id as fruitId,
+            comment,
+            created_at as createdAt,
+            updated_at as updatedAt
+        FROM tb_comments
+        WHERE customer_id = #{userId} AND deleted_at IS NULL
+        ORDER BY created_at DESC
+    </select>
+
+    <!-- 获取订单内指定商品评论 -->
+    <select id="getOrderFruitComment" resultType="com.js.fruit_trade_system.vo.CommentVO">
+        SELECT 
+            id,
+            order_no as orderNo,
+            customer_id as customerId,
+            seller_id as sellerId,
+            fruit_id as fruitId,
+            comment,
+            created_at as createdAt,
+            updated_at as updatedAt
+        FROM tb_comments
+        WHERE order_no = #{orderNo} AND fruit_id = #{fruitId} AND deleted_at IS NULL
+        LIMIT 1
+    </select>
+
+    <!-- 获取订单内所有评论 -->
+    <select id="getOrderComments" resultType="com.js.fruit_trade_system.vo.CommentVO">
+        SELECT 
+            id,
+            order_no as orderNo,
+            customer_id as customerId,
+            seller_id as sellerId,
+            fruit_id as fruitId,
+            comment,
+            created_at as createdAt,
+            updated_at as updatedAt
+        FROM tb_comments
+        WHERE order_no = #{orderNo} AND deleted_at IS NULL
+        ORDER BY created_at DESC
+    </select>
+</mapper>

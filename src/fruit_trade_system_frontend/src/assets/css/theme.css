@@ -1,0 +1,83 @@
+/* src/assets/css/theme.css */
+:root {
+  /* 浅色主题变量 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-third:#f8f9fa;
+  --bg-card: #ffffff;
+  --bg-main:#e5f3ef;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border-color: #e0e0e0;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --accent-color: #27ba9b;
+  --accent-hover: #1e9e85;
+  --header-bg: #5EB69C;
+  --header-text: #ffffff;
+  --dd-hover:#f8f9fa;
+  --green-hover:#f0f9f7;
+  --bd-card:#e9ecef;
+  --banner-color:#f5f5f5;
+  --linear-start:#f5f7fa;
+  --linear-middle:#bacae2;
+  --linear-end:#89a8db;
+  --light-color:#ff9800;
+}
+
+[data-theme="dark"] {
+  /* 深色主题变量 */
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-third:#292727;
+  --bg-card: #2d2d2d;
+  --bg-main:#304142;
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --text-muted: #808080;
+  --border-color: #404040;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --accent-color: #27ba9b;
+  --accent-hover: #1e9e85;
+  --header-bg: #2d2d2d;
+  --header-text: #e0e0e0;
+  --dd-hover:#b0b0b0;
+  --green-hover:#42534f;
+  --bd-card:#42534f;
+  --banner-color:#2d2d2d;
+  --linear-start:#183768;
+  --linear-middle:#0c1b32;
+  --linear-end:#20052d;
+  --light-color:#42a5f5;
+}
+
+/* 应用主题变量到全局样式 */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 卡片样式 */
+/* .card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px var(--shadow-color);
+} */
+
+/* 输入框样式 */
+input, textarea, select {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* 在深色模式下调整图片亮度 */
+[data-theme="dark"] img {
+  filter: brightness(0.8);
+}
+
+/* 保持logo等图片原样 */
+[data-theme="dark"] .logo {
+  filter: none;
+}

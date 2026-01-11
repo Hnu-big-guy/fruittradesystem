@@ -1,0 +1,279 @@
+/* 页面滑动 */
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* 好评爆表 */
+/* 标题 -- 公共样式 */
+.title {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  margin-bottom: 30px;
+  height: 42px;
+  align-items: center;
+}
+
+.title .left {
+  display: flex;
+  align-items: center;
+}
+
+.title .left h3 {
+  margin-right: 20px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #333;
+}
+
+.title .left p {
+  color: #666;
+  font-size: 16px;
+}
+
+.title .right .more {
+  display: flex;
+  align-items: center;
+  color: #27ba9b;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.title .right .more:hover {
+  color: #1e9e85;
+}
+
+.title .right .more .iconfont {
+  margin-left: 8px;
+  font-size: 14px;
+}
+
+/* 好物内容 -- 公共样式 */
+.bd ul {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.bd li {
+  width: 232px;
+  height: 340px;
+  background-color: var(--bg-card);
+  border-radius: 5px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  /* transition: all 0.3s ease; */
+  overflow: hidden;
+  position: relative;
+}
+
+.bd li:hover {
+  /* transform: translateY(-5px); */
+  /* border: 3px solid #5eb69c; */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.bd li a {
+  display: block;
+  height: 100%;
+}
+.bd li .frame{
+  padding: 10px;
+}
+.bd li .pic {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+
+.bd li .pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.bd li:hover .pic img {
+  transform: scale(1.05);
+}
+.bd li:hover .icons{
+  transform: translateY(-50px);
+  opacity: 1;
+  display: flex;
+  transition: all 0.5s;
+}
+.bd li .txt {
+  text-align: left;
+}
+.bd li .stars{
+  margin-top: 8px;
+  margin-left: 8px;
+  color: #ffb300;
+  font-size: 1.2rem;
+}
+
+.bd li h4 {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.4;
+  height: 25px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-align: left; /* 确保左对齐 */
+}
+.cart-btn{
+  width: 80px;
+  height: 30px;
+  background-color: rgb(145, 224, 204);
+  border-radius: 3px;
+  margin-left: 8px;
+  border: 0px solid #000;
+  color:#187460;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.5s;
+}
+.cart-btn:hover{
+  color: #fff;
+  background-color: #1e9e85;
+  transform: translateY(-5px);
+}
+.goods .bd p span {
+  font-size: 20px;
+}
+.goods .title h3,
+.goods .title p,
+.goods .txt h4,
+.goods .txt p {
+  color: var(--text-primary);
+}
+.goods .bd p {
+  font-size: 16px;
+  color: #e4393c;
+  font-weight: 600;
+  margin-bottom: 8px;
+  margin-left: 8px;
+}
+
+/* 新增：商品标签样式 */
+.product-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #27ba9b;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.pic .iconback{
+  background-color: #1e9e85;
+  border-radius: 50%;
+  display: flex;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  align-items: center;
+}
+.pic .icons{
+  position: absolute;
+  top: 180px;
+  left: 35px;
+  justify-content: center;
+  gap: 20px;
+  display: flex; /* 始终显示，但可能通过透明度控制 */
+  transform: translateY(0);
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* 更平滑的缓动函数 */
+  opacity: 0;
+}
+.pic .icons span{
+  color: #fff;
+  font-size: 33px;
+}
+/* 响应式设计 */
+@media (max-width: 1240px) {
+  .wrapper {
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  .bd ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .bd li {
+    width: calc(50% - 20px);
+    margin-bottom: 20px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+
+  .bd li {
+    width: 100%;
+    height: auto;
+  }
+
+  .bd li .pic {
+    height: 250px;
+  }
+
+  .title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .title .left {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .title .left h3 {
+    margin-right: 0;
+    margin-bottom: 5px;
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bd li {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.bd li:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.bd li:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.bd li:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.bd li:nth-child(4) {
+  animation-delay: 0.4s;
+}

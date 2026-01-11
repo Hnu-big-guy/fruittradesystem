@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.js.fruit_trade_system.mapper.CouponMapper">
+
+    <!-- 查询用户优惠券列表（关联优惠券表） -->
+    <select id="selectUserCoupons" resultType="com.js.fruit_trade_system.vo.CouponVO">
+        SELECT
+        uc.id AS userCouponId,
+        uc.user_id AS userId,
+        uc.coupon_id AS couponId,
+        uc.coupon_no AS couponNo,
+        uc.status,
+        uc.used_time AS usedTime,
+        uc.received_time AS receivedTime,
+        uc.expire_time AS expireTime,
+        c.name,
+        c.type,
+        c.discount_amount AS discountAmount,
+        c.discount_percent AS discountPercent,
+        c.min_amount AS minAmount,
+        c.max_discount_amount AS maxDiscountAmount,
+        c.use_scope AS useScope,
+        c.description
+        FROM tb_user_coupons uc
+        LEFT JOIN tb_coupon c ON uc.coupon_id = c.id
+        WHERE uc.user_id = #{userId}
+        <if test="status != null">
+            AND uc.status = #{status}
+        </if>
+        ORDER BY
+        CASE
+        WHEN uc.status = 1 THEN 1
+        WHEN uc.status = 2 THEN 2
+        ELSE 3
+        END,
+        uc.received_time DESC
+    </select>
+
+</mapper>

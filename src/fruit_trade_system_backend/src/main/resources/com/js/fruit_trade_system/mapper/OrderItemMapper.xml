@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.js.fruit_trade_system.mapper.OrderItemMapper">
+
+    <!-- 批量插入订单商品 -->
+    <insert id="insertBatch" parameterType="list">
+        INSERT INTO tb_order_items (order_id, product_id, product_name, product_image,
+        price, quantity, subtotal, created_at)
+        VALUES
+        <foreach collection="items" item="item" separator=",">
+            (#{item.orderId}, #{item.productId}, #{item.productName}, #{item.productImage},
+            #{item.price}, #{item.quantity}, #{item.subtotal}, NOW())
+        </foreach>
+    </insert>
+
+    <!-- 根据订单ID查询订单商品VO列表 -->
+    <select id="selectVOListByOrderId" resultType="com.js.fruit_trade_system.vo.OrderItemVO">
+        SELECT
+            id,
+            order_id as orderId,
+            product_id as productId,
+            product_name as productName,
+            product_image as productImage,
+            price,
+            quantity,
+            subtotal,
+            review_status as reviewStatus,
+            after_sale_status as afterSaleStatus,
+            CASE after_sale_status
+                WHEN 0 THEN '无售后'
+                WHEN 1 THEN '售后申请中'
+                WHEN 2 THEN '售后处理中'
+                WHEN 3 THEN '售后已完成'
+                ELSE '未知状态'
+                END as afterSaleStatusText
+        FROM tb_order_items
+        WHERE order_id = #{orderId}
+        ORDER BY id
+    </select>
+
+</mapper>

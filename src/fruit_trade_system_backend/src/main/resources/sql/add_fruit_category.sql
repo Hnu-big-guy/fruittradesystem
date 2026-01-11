@@ -1,0 +1,28 @@
+use fruit_trading_sys;
+INSERT INTO tb_category (parent_id, name, code, level, sort_order, icon, image, description, is_show, created_at, updated_at)
+VALUES
+    (0, '苹果', 'APPLE', 1, 1, NULL, NULL, '苹果是一种常见的水果，富含维生素和纤维', 1, NOW(), NOW()),
+    (0, '香蕉', 'BANANA', 1, 2, NULL, NULL, '香蕉是一种热带水果，富含钾元素', 1, NOW(), NOW()),
+    (0, '橙子', 'ORANGE', 1, 3, NULL, NULL, '橙子富含维生素C，有助于增强免疫力', 1, NOW(), NOW()),
+    (0, '葡萄', 'GRAPE', 1, 4, NULL, NULL, '葡萄是一种浆果，可鲜食或酿酒', 1, NOW(), NOW()),
+    (0, '西瓜', 'WATERMELON', 1, 5, NULL, NULL, '西瓜是夏季消暑佳品，水分充足', 1, NOW(), NOW()),
+    (0, '草莓', 'STRAWBERRY', 1, 6, NULL, NULL, '草莓色泽鲜艳，味道酸甜可口', 1, NOW(), NOW()),
+    (0, '菠萝', 'PINEAPPLE', 1, 7, NULL, NULL, '菠萝是热带水果，富含菠萝蛋白酶', 1, NOW(), NOW()),
+    (0, '芒果', 'MANGO', 1, 8, NULL, NULL, '芒果是热带水果之王，香甜多汁', 1, NOW(), NOW()),
+    (0, '梨', 'PEAR', 1, 9, NULL, NULL, '梨子清脆多汁，有润肺止咳功效', 1, NOW(), NOW()),
+    (0, '桃子', 'PEACH', 1, 10, NULL, NULL, '桃子果肉柔软，味道香甜', 1, NOW(), NOW()),
+    (0, '猕猴桃', 'KIWI', 1, 11, NULL, NULL, '猕猴桃富含维生素C，营养丰富', 1, NOW(), NOW()),
+    (0, '柠檬', 'LEMON', 1, 12, NULL, NULL, '柠檬酸味浓郁，常用于调味和饮品', 1, NOW(), NOW()),
+    (0, '樱桃', 'CHERRY', 1, 13, NULL, NULL, '樱桃色泽红艳，味道甜美', 1, NOW(), NOW()),
+    (0, '蓝莓', 'BLUEBERRY', 1, 14, NULL, NULL, '蓝莓是超级食品，富含抗氧化剂', 1, NOW(), NOW()),
+    (0, '石榴', 'POMEGRANATE', 1, 15, NULL, NULL, '石榴籽粒饱满，富含多种营养素', 1, NOW(), NOW()),
+    (0, '火龙果', 'DRAGON_FRUIT', 1, 16, NULL, NULL, '火龙果外形独特，营养丰富', 1, NOW(), NOW()),
+    (0, '榴莲', 'DURIAN', 1, 17, NULL, NULL, '榴莲被称为水果之王，气味独特', 1, NOW(), NOW()),
+    (0, '哈密瓜', 'CANTALOUPE', 1, 18, NULL, NULL, '哈密瓜香甜可口，是新疆特产', 1, NOW(), NOW()),
+    (0, '荔枝', 'LYCHEE', 1, 19, NULL, NULL, '荔枝果肉晶莹，味道清甜', 1, NOW(), NOW()),
+    (0, '柿子', 'PERSIMMON', 1, 20, NULL, NULL, '柿子成熟后软糯香甜', 1, NOW(), NOW()),
+    (0, '木瓜', 'PAPAYA', 1, 21, NULL, NULL, '木瓜富含木瓜蛋白酶，有助于消化', 1, NOW(), NOW()),
+    (0, '椰子', 'COCONUT', 1, 22, NULL, NULL, '椰子汁清甜，椰肉香醇', 1, NOW(), NOW()),
+    (0, '西柚', 'GRAPEFRUIT', 1, 23, NULL, NULL, '西柚略带苦味，富含维生素', 1, NOW(), NOW()),
+    (0, '杏子', 'APRICOT', 1, 24, NULL, NULL, '杏子果肉柔软，味道酸甜', 1, NOW(), NOW()),
+    (0, '牛油果', 'AVOCADO', 1, 25, NULL, NULL, '牛油果富含健康脂肪，营养丰富', 1, NOW(), NOW());
